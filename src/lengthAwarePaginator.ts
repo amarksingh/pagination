@@ -2,6 +2,7 @@ import AbstractPaginator, { type ILengthAwarePaginator } from './abstractPaginat
 import Collection from '@ostro/support/collection';
 import UrlWindow from './urlWindow';
 import { is_object, rtrim } from '@ostro/support/function';
+import type { IHttpRequest } from '@ostro/contracts/http/request';
 
 /**
  * LengthAwarePaginator providing full pagination info with total count and page range calculations.
@@ -36,11 +37,11 @@ class LengthAwarePaginator<T = unknown> extends AbstractPaginator<T> implements 
 		$perPage: number,
 		$currentPage: any = null,
 		$options: Record<string, any> = {},
-		$request: Record<string, any> = {}
+		$request: IHttpRequest | Record<string, any> = {}
 	) {
 		super();
 		this.$options = $options;
-		this.$request = $request;
+		this.$request = $request as IHttpRequest;
 
 		Object.assign(this, $options);
 

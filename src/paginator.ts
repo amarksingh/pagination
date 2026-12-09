@@ -1,6 +1,7 @@
 import AbstractPaginator from './abstractPaginator';
 import Collection from '@ostro/support/collection';
 import { rtrim } from '@ostro/support/function';
+import type { IHttpRequest } from '@ostro/contracts/http/request';
 
 /**
  * Simple paginator that does not require a total item count query.
@@ -28,11 +29,11 @@ class Paginator<T = unknown> extends AbstractPaginator<T> {
 		$perPage: number,
 		$currentPage: any = null,
 		$options: Record<string, any> = {},
-		$request: Record<string, any> = {}
+		$request: IHttpRequest | Record<string, any> = {}
 	) {
 		super();
 		this.$options = $options;
-		this.$request = $request;
+		this.$request = $request as IHttpRequest;
 		Object.assign(this, $options);
 
 		this.$perPage = $perPage;
