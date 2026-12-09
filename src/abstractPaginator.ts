@@ -423,7 +423,8 @@ class AbstractPaginator<T = unknown> extends Macroable implements IPaginator<T> 
 	 */
 	resolveCurrentPath($default: string = '/'): string {
 		if (!this.$request) return $default;
-		const url = typeof this.$request.url === 'function' ? this.$request.url() : this.$request.url;
+		const reqUrl: any = this.$request.url;
+		const url = typeof reqUrl === 'function' ? reqUrl.call(this.$request) : reqUrl;
 		return url || this.$request.path?.() || $default;
 	}
 
