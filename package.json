@@ -1,6 +1,6 @@
 {
     "name": "@ostro/pagination",
-    "version": "2.0.0-alpha.5",
+    "version": "2.0.0",
     "description": "Pagination module for OstroJS",
     "main": "lengthAwarePaginator.js",
     "types": ".typed/lengthAwarePaginator.d.ts",
@@ -22,8 +22,8 @@
         "lint:check": "tsc --noEmit"
     },
     "dependencies": {
-        "@ostro/contracts": "^2.0.0-alpha.6",
-        "@ostro/support": "^2.0.0-alpha.4"
+        "@ostro/contracts": "^2.0.0",
+        "@ostro/support": "^2.0.0"
     },
     "engines": {
         "node": ">=18.0.0"
@@ -44,7 +44,7 @@
     },
     "homepage": "https://github.com/ostrojs/pagination#readme",
     "devDependencies": {
-        "@ostro/builder": "^2.0.0-alpha.5",
+        "@ostro/builder": "^2.0.0",
         "@types/jest": "^30.0.0",
         "@types/node": "^22.0.0",
         "jest": "^30.5.2",
